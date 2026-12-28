@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "versionbell",
+  "version": "1.0.0",
+  "description": "Which updates to install first on your PCs, phones, NAS, routers, websites, servers and apps.",
+  "author": {
+    "name": "VersionBell",
+    "email": "info@versionbell.com",
+    "url": "https://versionbell.com"
+  },
+  "homepage": "https://versionbell.com/ai-agents",
+  "repository": "https://github.com/versionbell/versionbell-mcp",
+  "license": "MIT",
+  "keywords": ["cve", "patch-management", "software-inventory", "updates", "vulnerabilities"]
+}

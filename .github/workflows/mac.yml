@@ -1,10 +1,8 @@
 name: Mac
 
-# Apart from the other tests, because a release waits for those: GitHub often has no Mac free, and takes a run away after a
-# quarter of an hour in line. Then it is asked again.
+# Started by hand: GitHub often has no Mac free, and calls failed a run that stood in line for a quarter of an hour. On
+# every push that would mark a commit red without having tested it.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

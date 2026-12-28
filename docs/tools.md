@@ -42,7 +42,7 @@ It can also say which updates are done, and answer questions about flaws.
 | `update_findings` | Change the status of findings, who takes care of them, or add a note. |
 | `answer_question` | Answer the question of a finding: whether what the vulnerability needs is in use on that system, or whether strangers can reach the software there from the internet. |
 | `start_remediation` | Ask one of the organization's AI agents to fix a finding. |
-| `claim_remediation` | Take a fix that is waiting for an AI agent, so that nobody else works on it, and get its instructions. |
+| `claim_remediation` | Take a fix that is waiting for an AI agent, so that nobody else works on it, and read it whole: what to fix, how, and how to report back. |
 | `update_remediation` | Say how a fix is going: running with a message, then succeeded with what was changed, the version now installed and how it was checked, or failed with the reason. |
 
 ## Also set up alerts and settings
