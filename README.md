@@ -76,7 +76,7 @@ gh attestation verify versionbell-mcp.mcpb --repo versionbell/versionbell-mcp
   </picture>
 </p>
 
-You choose when you allow it. A connection sees only the [tools](docs/tools.md) of its choice, 29 in all, and can never do more than you can yourself. VersionBell has no way into your computers or servers, so none of the choices opens one, unless you have put [its bridge](https://github.com/versionbell/versionbell-bridge) there: a separate program that runs your own coding agent for each fix started in VersionBell.
+You choose when you allow it. A connection sees only the [tools](docs/tools.md) of its choice, 33 in all, and can never do more than you can yourself. VersionBell has no way into your computers or servers, so none of the choices opens one, unless you have put [its bridge](https://github.com/versionbell/versionbell-bridge) there: a separate program that runs your own coding agent for each fix started in VersionBell.
 
 ## What is sent
 

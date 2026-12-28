@@ -1,6 +1,6 @@
 # The tools
 
-29 tools. A connection sees only the ones it may use: you choose when you allow it, and each choice includes the ones before it.
+33 tools. A connection sees only the ones it may use: you choose when you allow it, and each choice includes the ones before it.
 
 ## Read only
 
@@ -20,6 +20,8 @@ It can read your list but cannot add to it.
 | `list_remediations` | Findings that were handed to AI agents, newest first, with how each is going. |
 | `get_monthly_report` | One month for an auditor, an insurer or a customer: findings found, fixed and accepted, how long fixes took against the targets (P1 2 days, P2 7, P3 30), and what is open and overdue now. |
 | `get_organization_settings` | How the organization is set up: alert channels and whether they deliver, the rules that send to them, AI agents, language, time zone, plan and its limits, the instructions AI agents get. |
+| `list_support_tickets` | The organization's tickets with VersionBell's own support, the latest change first, and which have an answer nobody has read. |
+| `get_support_ticket` | One support ticket with its conversation, the oldest message first. |
 
 ## Read and keep the list
 
@@ -44,6 +46,8 @@ It can also say which updates are done, and answer questions about flaws.
 | `start_remediation` | Ask one of the organization's AI agents to fix a finding. |
 | `claim_remediation` | Take a fix that is waiting for an AI agent, so that nobody else works on it, and read it whole: what to fix, how, and how to report back. |
 | `update_remediation` | Say how a fix is going: running with a message, then succeeded with what was changed, the version now installed and how it was checked, or failed with the reason. |
+| `open_support_ticket` | Write to VersionBell's own support, in the person's name: VersionBell does not work, a finding looks wrong, software it should cover, billing, the account. |
+| `reply_support_ticket` | Write in a support ticket, in the person's name: it goes to VersionBell support. |
 
 ## Also set up alerts and settings
 
