@@ -59,6 +59,8 @@ You need no account beforehand. The assistant asks for your email address, Versi
 
 It is [one file](versionbell-mcp.mjs) without dependencies: it passes the messages of your assistant to the address above, and back. `npx` takes the newest version each time; the one of npm 8 and older keeps the first that it got. To stay on one that you have read, write its number, as in `versionbell-mcp@1.0.0`.
 
+The [official registry of MCP servers](https://registry.modelcontextprotocol.io/?q=com.versionbell/mcp) has both, the address and the program, under the name `com.versionbell/mcp`.
+
 GitHub builds each version from the code on this page and signs it. npm shows the commit beside the version. For a file, from a release here or from versionbell.com, [GitHub's own program](https://cli.github.com) says it:
 
 ```sh
