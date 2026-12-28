@@ -1,0 +1,62 @@
+name: Release
+
+# A tag such as v1.0.0 releases that version, built here from the tag. No password is kept here: npm knows this workflow by
+# its name, and lets the package out once a person says yes there. The README says how to see where a file comes from.
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+    permissions:
+      contents: read
+
+  npm:
+    needs: test
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # who this is, for npm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: test "$GITHUB_REF_NAME" = "v$(node versionbell-mcp.mjs --version)"
+      - run: npm stage publish
+
+  release:
+    needs: npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # the release
+      id-token: write # the signature: which workflow made these files, from which commit
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # What is new in it: its part of CHANGELOG.md.
+      - run: |
+          awk -v version="## ${GITHUB_REF_NAME#v}" '/^## / { on = $0 == version; next } on' CHANGELOG.md > notes.md
+          grep -q . notes.md
+          node scripts/bundle.mjs --check
+          node scripts/bundle.mjs
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            versionbell-mcp.mcpb
+            versionbell-mcp.mjs
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "${GITHUB_REF_NAME#v}" --notes-file notes.md versionbell-mcp.mcpb versionbell-mcp.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

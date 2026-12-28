@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.versionbell/mcp",
+  "title": "VersionBell",
+  "description": "Which updates to install first on your PCs, phones, NAS, routers, websites, servers and apps.",
+  "version": "1.0.0",
+  "websiteUrl": "https://versionbell.com/ai-agents",
+  "repository": {
+    "url": "https://github.com/versionbell/versionbell-mcp",
+    "source": "github"
+  },
+  "icons": [
+    { "src": "https://versionbell.com/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] },
+    { "src": "https://versionbell.com/apple-touch-icon.png", "mimeType": "image/png", "sizes": ["180x180"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://versionbell.com/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "versionbell-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        {
+          "name": "VERSIONBELL_API_KEY",
+          "description": "Not needed: without it the agent asks for access with your email address, and you say yes there.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/versionbell/versionbell-mcp/releases/download/v1.0.0/versionbell-mcp.mcpb",
+      "fileSha256": "947d461d2a4b4f6756d5127c4cf56d78a6802c0f0c8a92ef38c7fd8eeb195226",
+      "transport": { "type": "stdio" }
+    }
+  ]
+}

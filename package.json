@@ -1,0 +1,26 @@
+{
+  "name": "versionbell-mcp",
+  "version": "1.0.0",
+  "description": "VersionBell for AI agents: which updates to install first on the PCs, phones, NAS, routers, websites, servers and applications you run. A local MCP server in one file.",
+  "keywords": ["mcp", "mcp-server", "modelcontextprotocol", "vulnerabilities", "cve", "updates", "patch-management", "software-inventory", "security"],
+  "homepage": "https://versionbell.com/ai-agents",
+  "bugs": "https://github.com/versionbell/versionbell-mcp/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/versionbell/versionbell-mcp.git"
+  },
+  "license": "MIT",
+  "author": "VersionBell <info@versionbell.com> (https://versionbell.com)",
+  "mcpName": "com.versionbell/mcp",
+  "type": "module",
+  "bin": {
+    "versionbell-mcp": "versionbell-mcp.mjs"
+  },
+  "files": ["versionbell-mcp.mjs"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

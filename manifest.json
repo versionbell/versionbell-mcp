@@ -1,0 +1,62 @@
+{
+  "manifest_version": "0.3",
+  "name": "versionbell-mcp",
+  "display_name": "VersionBell",
+  "version": "1.0.0",
+  "description": "Which updates to install first on the PCs, phones, NAS, routers, websites, servers and applications you run.",
+  "long_description": "VersionBell compares what you run with the vulnerabilities published every day and says which updates to install first.\n\nTell your AI agent what you have (\"two PCs with Windows 11, a QNAP NAS, the office router, our website\") and it keeps the list, checks it, and gives you the updates in order, with how to install them.\n\nYou need no account beforehand: the agent asks for access with your email address, you get an email and say yes there. The key stays on this computer, outside the conversation.",
+  "author": {
+    "name": "VersionBell",
+    "email": "info@versionbell.com",
+    "url": "https://versionbell.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/versionbell/versionbell-mcp.git"
+  },
+  "homepage": "https://versionbell.com",
+  "documentation": "https://versionbell.com/ai-agents",
+  "support": "https://versionbell.com/contact",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "versionbell-mcp.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/versionbell-mcp.mjs"],
+      "env": {
+        "VERSIONBELL_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "request_access",
+      "description": "Asks for access with your email address; you say yes from the email."
+    },
+    {
+      "name": "wait_for_access",
+      "description": "Sees whether you said yes. The tools of VersionBell then take the place of these two."
+    }
+  ],
+  "tools_generated": true,
+  "prompts_generated": true,
+  "keywords": ["vulnerabilities", "updates", "patches", "cve", "inventory"],
+  "license": "MIT",
+  "privacy_policies": ["https://versionbell.com/privacy"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "API key",
+      "description": "Leave it empty, unless you made a key in VersionBell already (API & MCP). The agent asks for access with your email address.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}
