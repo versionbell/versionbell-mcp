@@ -12,7 +12,7 @@ It can read your list but cannot add to it.
 | `get_fix_plan` | What to fix first and how: software with open vulnerabilities, most urgent first, each with the version to go to, what that closes and what it leaves open, on which systems, and the commands that install the updates. |
 | `list_findings` | Vulnerabilities found on the systems, most urgent first: P1 act today, P2 this week, P3 this month, P4 when convenient. |
 | `get_finding` | One finding: why it matches, why it has its priority, what it asks about the system, the version that fixes it and the steps to install it, what happens afterwards, and its tickets. |
-| `list_systems` | The systems under watch (servers, PCs, network devices, NAS, printers, phones, websites, applications…), those with the most urgent findings first: kind, how much software, open vulnerabilities by priority, when each last reported, and which are silent, paused or empty. |
+| `list_systems` | The systems under watch (servers, PCs, network devices, NAS, printers, phones, websites, applications…), those with the most urgent findings first: kind, how much software, open vulnerabilities by priority, when each last reported, the websites found on servers, and which are silent, paused or empty. |
 | `list_components` | The software on the systems, what is most urgent first: version installed, latest version, end of support, open vulnerabilities, whether it is watched, and where the entry comes from (a collector, a list, a lockfile, by hand). |
 | `check_software` | Known vulnerabilities of software at a given version, without adding it to any system: before an upgrade or an installation, or for a question about a product. |
 | `search_vulnerabilities` | Published vulnerabilities by product, package or words, whether or not they touch the organization: the best match first, then the newest. |
@@ -31,9 +31,9 @@ It can read your list and your updates, and add or correct things.
 |---|---|
 | `set_inventory` | Write the whole list of software of one or more systems that no program reports: a PC, a router, a NAS, a printer, a website, an application, a server. |
 | `update_inventory` | Change part of a system's software, the rest staying as it is: record the version now installed after an upgrade, add what was installed, remove what was uninstalled. |
-| `import_dependency_file` | Put an application's packages under watch from its lockfile or SBOM: package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lock, composer.lock, poetry.lock, uv.lock, Pipfile.lock, requirements.txt, Gemfile.lock, go.mod, go.sum, Cargo.lock, gradle.lockfile, packages.lock.json, mix.lock, pubspec.lock, Package.resolved, CycloneDX or SPDX JSON. |
-| `update_system` | Rename a system, change its kind, who uses it, where it is, its notes or tags, pause or resume watching it, or set after how many hours without news it counts as silent and VersionBell says so. |
-| `connect_systems` | Get what makes systems report their software every day by themselves: the install commands of the collector for Linux servers, Windows computers and Macs, those of the plugin for WordPress sites, the CI job that sends a repository's lockfiles. |
+| `import_dependency_file` | Put an application's packages under watch from its lockfile or SBOM: package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lock, composer.lock, poetry.lock, uv.lock, Pipfile.lock, requirements.txt, Gemfile.lock, go.mod, Cargo.lock, gradle.lockfile, dependency-tree.txt (Maven's or Gradle's), packages.lock.json, mix.lock, pubspec.lock, Package.resolved, CycloneDX or SPDX JSON. |
+| `update_system` | Rename a system, change its kind, who uses it, where it is, its notes or tags, pause or resume watching it, set after how many hours without news it counts as silent and VersionBell says so, or choose which of the websites found on a server are watched. |
+| `connect_systems` | Get what makes systems report their software by themselves: the commands that install the collector on Linux servers (it finds their websites too), Windows computers and Macs, or the plugin on WordPress sites hosted by others, the CI job that sends a repository's lockfiles. |
 
 ## Also record the updates it makes
 

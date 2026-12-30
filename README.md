@@ -20,7 +20,7 @@ urgent 2:
 
 ## Connect it
 
-Give your assistant this address. It opens VersionBell in your browser, where you sign in or open an account, free for one system, and say what it may do.
+Give your assistant this address. It opens VersionBell in your browser, where you sign in or open an account, free for 3 systems, and say what it may do.
 
 ```text
 https://versionbell.com/mcp

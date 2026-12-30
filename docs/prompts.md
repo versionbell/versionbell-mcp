@@ -29,9 +29,10 @@ C. You cannot connect, or you may only read. Continue, and give me a list at the
 3. If you can run commands, tell me the type of machine you are on and its operating system, not its
    name. Ask if it is mine. A cloud workspace is not my computer. If it is mine, show me commands
    that only read names and versions. Run them after my yes.
-4. For a Linux server or a WordPress site, do not copy packages or plugins by hand. VersionBell
-   reads them itself. If your VersionBell tools give you a command, offer it. If not, send me to
-   https://versionbell.com/add.
+4. For a Linux server, a WordPress site or software I write, do not copy packages or plugins by
+   hand. VersionBell reads them itself: of software, from its lock files, and in Java from what mvn
+   dependency:tree or gradle dependencies prints, saved as dependency-tree.txt. If your VersionBell
+   tools give you a command, offer it. If not, send me to https://versionbell.com/add.
 5. For everything else, tell me where to find the version. Before I send a picture, tell me to hide
    names and serial numbers. Never guess a version. Write "unknown".
 6. Show me the whole list, one line per program or device:
